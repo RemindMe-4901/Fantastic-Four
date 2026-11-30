@@ -1,6 +1,12 @@
 <script setup>
 import { ref, computed } from "vue";
-
+import {
+  playlistUrl,
+  playlistId,
+  setPlaylistUrl,
+  clearPlaylist,
+} from "../api/spotify.js";
+  
 const props = defineProps({
   compact: { type: Boolean, default: false },
 });
@@ -14,14 +20,7 @@ const RECOMMENDED = [
   { name: "Bossa Lofi", id: "37i9dQZF1DX95MHDa0jj42" },
 ];
 
-const saved = localStorage.getItem("remindme_playlist");
-const input = ref(saved || "");
-const playlistId = ref(saved ? extractId(saved) : "");
-
-function extractId(url) {
-  const match = url.match(/playlist\/([a-zA-Z0-9]+)/);
-  return match ? match[1] : "";
-}
+const input = ref(playlistUrl.value);
 
 const embedUrl = computed(() =>
   playlistId.value
@@ -30,25 +29,22 @@ const embedUrl = computed(() =>
 );
 
 function setPlaylist(id) {
-  playlistId.value = id;
-  input.value = `https://open.spotify.com/playlist/${id}`;
-  localStorage.setItem("remindme_playlist", input.value);
+  setPlaylistUrl(`https://open.spotify.com/playlist/${id}`);
+  input.value = playlistUrl.value;
 }
 
 function save() {
-  const id = extractId(input.value);
-  if (!id) {
+  const match = input.value.match(/playlist\/([a-zA-Z0-9]+)/);
+  if (!match) {
     alert("That is not a Spotify playlist link...");
     return;
   }
-  playlistId.value = id;
-  localStorage.setItem("remindme_playlist", input.value);
+  setPlaylistUrl(input.value);
 }
 
 function clear() {
-  playlistId.value = "";
+  clearPlaylist();
   input.value = "";
-  localStorage.removeItem("remindme_playlist");
 }
 </script>
 
