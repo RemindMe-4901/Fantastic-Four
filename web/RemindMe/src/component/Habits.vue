@@ -5,7 +5,7 @@ import {
   getHabits,
   updateHabit,
   deleteHabit
-} from "../habits.js";
+} from "../api/habits.js";
 
 const habits = ref([]);
 const newHabit = ref("");
@@ -66,27 +66,22 @@ onMounted(() => {
   <div>
     <h1>Habits</h1>
 
-    <form @submit.prevent="createHabit">
-      <input
-        v-model="newHabit"
-        type="text"
-        placeholder="Enter a habit"
-      />
+    <input
+      v-model="newHabit"
+      type="text"
+      placeholder="Enter a habit"
+    />
 
-      <button type="submit">
-        Add Habit
-      </button>
-    </form>
+    <button @click="createHabit">
+      Add Habit
+    </button>
 
     <ul>
       <li v-for="habit in habits" :key="habit.id">
         {{ habit.name }} -
         {{ habit.completedToday ? "Completed Today" : "Not Completed" }}
 
-        <button
-          v-if="!habit.completedToday"
-          @click="markComplete(habit.id)"
-        >
+        <button @click="markComplete(habit.id)">
           Complete
         </button>
 
