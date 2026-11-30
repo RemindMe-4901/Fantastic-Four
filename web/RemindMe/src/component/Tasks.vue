@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
-import { addTask, getTasks, updateTask, deleteTask } from "../tasks.js";
+import { addTask, getTasks, updateTask, deleteTask } from "../api/tasks.js";
 import Spotify from "./Spotify.vue";
 
 const tasks = ref([]);
@@ -57,28 +57,21 @@ onMounted(() => {
 <template>
   <div>
     <h1>Tasks</h1>
+<input
+  v-model="newTask"
+  type="text"
+  placeholder="Enter task name"
+/>
 
-    <form @submit.prevent="createTask">
-      <input
-        v-model="newTask"
-        type="text"
-        placeholder="Enter task name"
-      />
-
-      <button type="submit">
-        Add Task
-      </button>
-    </form>
-
+<button @click="createTask">
+  Add Task
+</button>
     <ul>
       <li v-for="task in tasks" :key="task.id">
         {{ task.title }} -
         {{ task.completed ? "Completed" : "Pending" }}
 
-        <button
-          v-if="!task.completed"
-          @click="markComplete(task.id)"
-        >
+        <button @click="markComplete(task.id)">
           Complete
         </button>
 
