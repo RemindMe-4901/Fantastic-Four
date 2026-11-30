@@ -23,16 +23,44 @@ const route = useRoute();
   <!--   --> 
   <!--<Tasks /> <-- dont remember why I had this here to begin with, maybe need it??-->
   <router-view></router-view>
-</BApp>
+    <div
+      v-if="route.meta.showNavBar !== false && route.path !== '/Spotify'"
+      class="spotify-mini"
+    >
+      <Spotify compact />
+    </div>
+  </BApp>
 </template>
 
 <style>
-nav{
+nav {
   padding: 20px;
 }
 nav a {
   margin-right: 10px;
   text-decoration: none;
   font-weight: bold;
+}
+
+.spotify-mini {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  z-index: 1000;
+  background: #fef7e5;
+  border: 1px solid #468189;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(3, 25, 38, 0.15);
+}
+
+@media (max-width: 480px) {
+  .spotify-mini {
+    width: calc(100vw - 24px);
+    right: 12px;
+    bottom: 12px;
+  }
 }
 </style>
