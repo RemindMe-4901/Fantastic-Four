@@ -306,7 +306,7 @@ onMounted(() => {
   min-height: calc(100vh - 60px);
   margin: 0;
   border: 2px solid #468189;
-  background: #F4E9CD;
+  background: #FEF7E5;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -331,7 +331,7 @@ onMounted(() => {
   width: 54px;
   height: 13px;
   background: white;
-  border: 2px solid #333;
+  border: 2px solid #031926;
 }
 
 .page-title {
@@ -345,7 +345,7 @@ onMounted(() => {
   width: 72px;
   height: 72px;
   background: white;
-  border: 2px solid #333;
+  border: 2px solid #031926;
   border-radius: 50%;
   margin-left: auto;
 }
@@ -407,7 +407,7 @@ onMounted(() => {
   padding: 8px 10px;
   margin-bottom: 8px;
   font-size: 16px;
-  background: #F4E9CD;
+  background: #FEF7E5;
   border: 1px solid #468189;
   color: #031926;
 }
@@ -422,7 +422,7 @@ onMounted(() => {
   flex: 1;
   height: 32px;
   padding: 5px 8px;
-  background: #F4E9CD;
+  background: #FEF7E5;
   border: 1px solid #468189;
   color: #031926;
 }
@@ -445,7 +445,7 @@ onMounted(() => {
 }
 
 .goal-complete-button {
-  background: #F4E9CD;
+  background: #FEF7E5
   border: 1px solid #468189;
   color: #031926;
   cursor: pointer;
@@ -458,7 +458,7 @@ onMounted(() => {
   margin-left: auto;
   width: 30px;
   height: 30px;
-  background: #F4E9CD;
+  background: #FEF7E5;
   border: 2px solid #468189;
   color: #031926;
   cursor: pointer;
