@@ -152,7 +152,7 @@ onMounted(() => {
         <span></span>
       </div>
 
-      <div class="page-title">HABITS</div>
+      <!--<div class="page-title">HABITS</div>-->
 
       <div class="profile-circle"></div>
     </header>
@@ -312,7 +312,7 @@ onMounted(() => {
 
 /* HEADER */
 
-.habit-header {
+/*.habit-header {
   height: 82px;
   background: #031926;
   display: flex;
@@ -348,7 +348,7 @@ onMounted(() => {
   border: 2px solid #031926;
   border-radius: 50%;
   margin-left: auto;
-}
+}*/
 
 /* MAIN CONTENT */
 
@@ -445,7 +445,7 @@ onMounted(() => {
 }
 
 .goal-complete-button {
-  background: #FEF7E5
+  background: #FEF7E5;
   border: 1px solid #468189;
   color: #031926;
   cursor: pointer;
