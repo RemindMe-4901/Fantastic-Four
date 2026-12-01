@@ -83,6 +83,7 @@ async function handleForgotPassword() {
 
     try {
         const exists = await emailHasAccount(email.value.trim().toLowerCase());
+        //console.log("emailHasAccount returned:", exists, "for", email.value);
 
         if (exists !== true) {
             setMessage("This email does not have an account.", "error");
