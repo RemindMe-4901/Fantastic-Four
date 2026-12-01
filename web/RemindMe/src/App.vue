@@ -5,33 +5,61 @@ import Spotify from "./component/Spotify.vue";
 import { BApp } from "bootstrap-vue-next";
 import { ref, onMounted } from "vue";
 import {useRoute} from "vue-router"
+import {useRouter} from "vue-router"
 import { coins, loadCoins } from "./api/coins.js";
 
 const route = useRoute();
+const router = useRouter();
 const uid = sessionStorage.getItem("userInfo");
 
 onMounted(() => {
   if (uid) loadCoins(uid);
 });
 
+const signOut = async() => {
+  sessionStorage.removeItem("userInfo")
+  await router.push('/')
+}
+
 </script>
 
 <template>
   <BApp id="app">
+    <div>
+      <!--<b-navbar v-if= "route.meta.showNavBar != false" type="light" variant="light" class = "header"> -->
 
-  <!--<nav v-if="!$route.meta.hideNavBar" class = "navBar"> -->
-  <nav v-if= "route.meta.showNavBar != false">
-    <router-link to="/home">Home</router-link> | 
-    <router-link to="/Task">Tasks</router-link> |
-    <router-link to="/Habit">Habit</router-link> |
-    <router-link to="/TimerSession">Timer</router-link> |
-    <router-link to="/Spotify">Spotify</router-link> |
-    <router-link to="/Games">Games</router-link> |
-    <router-link to="/Coins">Coins</router-link> 
-  </nav>
+      <b-navbar v-if= "route.meta.showNavBar != false" class = "header">
+        <b-navbar-nav v-b-color-mode="'dark'" variant="primary">
+          <div>
+            <!-- As a link -->
+            <b-navbar type="dark">
+              <b-navbar-brand to="/Home">Home</b-navbar-brand> 
+              <b-navbar-brand to="/Task">Task</b-navbar-brand>
+              <b-navbar-brand to="/Habit">Habit</b-navbar-brand> 
+              <b-navbar-brand to="/TimerSession">Timer</b-navbar-brand> 
+              <b-navbar-brand to="/Spotify">Spotify</b-navbar-brand>
+              <b-navbar-brand to="/Games">Games</b-navbar-brand> 
+              <b-navbar-brand to="/Coins">Coins</b-navbar-brand>
+            </b-navbar>
+          </div>
+          
+  <!-- Navbar dropdowns -->
+          <b-navbar-nav class="ms-auto" placement="end" right>
+            <b-nav-item-dropdown text="User" type="dark" toggle-class="text-white">
+              <b-dropdown-item href="#">Account</b-dropdown-item>
+              <b-dropdown-item href="#">Settings</b-dropdown-item>
+              <b-dropdown-item-button @click="signOut">Sign Out</b-dropdown-item-button>
+            </b-nav-item-dropdown>
+          </b-navbar-nav>
 
-  <!--   --> 
-  <!--<Tasks /> <-- dont remember why I had this here to begin with, maybe need it??-->
+        </b-navbar-nav>
+      </b-navbar>
+    </div>
+
+    
+
+
+
   <router-view></router-view>
     <div
       v-if="route.meta.showNavBar !== false && route.path !== '/Spotify'"
@@ -43,13 +71,26 @@ onMounted(() => {
 </template>
 
 <style>
+.b-nav-item{
+  color: white;
+}
+
 nav {
   padding: 20px;
 }
+
 nav a {
   margin-right: 10px;
   text-decoration: none;
   font-weight: bold;
+}
+
+.header{
+    background-color:#031926;
+    color:#006747;
+    &.dark{
+        background-color: #006747;
+    }
 }
 
 .coin-badge {
