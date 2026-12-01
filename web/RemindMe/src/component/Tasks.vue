@@ -194,8 +194,8 @@ onMounted(() => {
   max-width: none;
   min-height: calc(100vh - 60px);
   margin: 0;
-  border: 2px solid #4a86e8;
-  background: white;
+  border: 2px solid #468189;
+  background: #FEF7E5;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -203,7 +203,7 @@ onMounted(() => {
 
 .task-header {
   height: 82px;
-  background: #4a86e8;
+  background: #031926;
   display: flex;
   align-items: center;
   position: relative;
@@ -220,12 +220,12 @@ onMounted(() => {
 .hamburger span {
   width: 54px;
   height: 13px;
-  background: white;
-  border: 2px solid #333;
+  background: #FEF7E5;
+  border: 2px solid #031926;
 }
 
 .page-title {
-  color: white;
+  color: #FEF7E5;
   font-size: 43px;
   font-weight: 400;
   margin-left: 20px;
@@ -234,8 +234,8 @@ onMounted(() => {
 .profile-circle {
   width: 72px;
   height: 72px;
-  background: white;
-  border: 2px solid #333;
+  background: #FEF7E5;
+  border: 2px solid #031926;
   border-radius: 50%;
   margin-left: auto;
 }
@@ -260,7 +260,7 @@ onMounted(() => {
   top: 0;
   bottom: 2px;
   width: 8px;
-  background: #c6dafc;
+  background: #9DBEBB;
 }
 
 .task-lists {
@@ -282,15 +282,15 @@ onMounted(() => {
 }
 
 .active-task {
-  background: #c8d8f3;
+  background: #9DBEBB;
 }
 
 .active-task:hover {
-  background: #b6caec;
+  background: #77ACA2;
 }
 
 .selected {
-  outline: 3px solid #4a86e8;
+  outline: 3px solid #468189;
 }
 
 .complete-small {
@@ -308,7 +308,7 @@ onMounted(() => {
 }
 
 .completed-task {
-  background: #d9ead3;
+  background: #77ACA2;
 }
 
 /* RIGHT SIDE */
@@ -329,20 +329,22 @@ onMounted(() => {
   padding: 8px 10px;
   font-size: 16px;
   margin-bottom: 8px;
-  border: 1px solid #888;
+  border: 1px solid #468189;
+   background: #FEF7E5;
+  color: #031926;
 }
 
 .action-button {
   width: 260px;
   height: 62px;
   font-size: 20px;
-  background: #cfe2f3;
-  border: 1px solid #333;
+  background: #77ACA2;
+  border: 1px solid #031926;
   cursor: pointer;
 }
 
 .action-button:hover {
-  background: #bcd6ee;
+  background: #468189;
 }
 
 .remove-button {
