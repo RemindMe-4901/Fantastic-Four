@@ -6,9 +6,11 @@ import {
   updateTimerSession,
   deleteTimerSession
 } from "../api/timerSessions.js";
+import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const sessions = ref([]);
 const duration = ref("");
+const uid = sessionStorage.getItem("userInfo");
 
 async function loadSessions() {
   sessions.value = await getTimerSessions();
