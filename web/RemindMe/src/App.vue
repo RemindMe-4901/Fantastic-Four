@@ -3,6 +3,7 @@
 //import Home from ""
 import Spotify from "./component/Spotify.vue";
 import { BApp } from "bootstrap-vue-next";
+import { ref, onMounted } from "vue";
 import {useRoute} from "vue-router"
 import { coins, loadCoins } from "./api/coins.js";
 
