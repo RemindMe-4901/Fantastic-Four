@@ -10,10 +10,45 @@ import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const sessions = ref([]);
 const duration = ref("");
+const remainingSeconds = ref(0);
+const isRunning = ref(false);
+const timerInterval = ref(null);
 const uid = sessionStorage.getItem("userInfo");
-
 async function loadSessions() {
   sessions.value = await getTimerSessions();
+}
+function startTimer() {
+  if (!duration.value || Number(duration.value) <= 0) {
+    alert("Please enter a valid duration.");
+    return;
+  }
+
+  if (remainingSeconds.value === 0) {
+    remainingSeconds.value = Number(duration.value) * 60;
+  }
+
+  isRunning.value = true;
+
+  timerInterval.value = setInterval(() => {
+    if (remainingSeconds.value > 0) {
+      remainingSeconds.value--;
+    } else {
+      clearInterval(timerInterval.value);
+      isRunning.value = false;
+      alert("Timer complete!");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval.value);
+  isRunning.value = false;
+}
+
+function resetTimer() {
+  clearInterval(timerInterval.value);
+  remainingSeconds.value = 0;
+  isRunning.value = false;
 }
 
 async function createSession() {
@@ -59,6 +94,24 @@ onMounted(() => {
       type="number"
       placeholder="Duration in minutes"
     />
+    <div>
+  <h2>
+    {{ Math.floor(remainingSeconds / 60) }}:
+    {{ String(remainingSeconds % 60).padStart(2, "0") }}
+  </h2>
+
+  <button @click="startTimer" :disabled="isRunning">
+    Start
+  </button>
+
+  <button @click="pauseTimer">
+    Pause
+  </button>
+
+  <button @click="resetTimer">
+    Reset
+  </button>
+</div>
 
     <button @click="createSession">
       Add Session
