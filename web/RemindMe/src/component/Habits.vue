@@ -5,10 +5,12 @@ import {
   getHabits,
   updateHabit,
   deleteHabit
-} from "../habits.js";
+} from "../api/habits.js";
+import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const habits = ref([]);
 const newHabit = ref("");
+const uid = sessionStorage.getItem("userInfo");
 const selectedHabitId = ref(null);
 const editingHabitId = ref(null);
 const editedHabitName = ref("");
@@ -247,6 +249,17 @@ onMounted(() => {
             >
               ✓
             </span>
+
+    <!--<input
+      v-model="newHabit"
+      type="text"
+      placeholder="Enter a habit"
+    />
+
+    <button @click="createHabit">
+      Add Habit
+    </button>-->
+            
           </div>
         </div>
 
@@ -274,6 +287,8 @@ onMounted(() => {
           </button>
         </form>
 
+        <!--<button @click="markComplete(habit.id)">
+          Complete-->
         <button
           class="action-button remove-button"
           @click="removeSelectedHabit"

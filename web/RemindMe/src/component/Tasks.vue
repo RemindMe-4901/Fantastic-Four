@@ -1,16 +1,14 @@
 <script setup>
+
 import { ref, onMounted, computed } from "vue";
-import {
-  addTask,
-  getTasks,
-  updateTask,
-  deleteTask
-} from "../tasks.js";
+import { addTask, getTasks, updateTask, deleteTask } from "../api/tasks.js";
+import Spotify from "./Spotify.vue";
+import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const tasks = ref([]);
 const newTask = ref("");
 const selectedTaskId = ref(null);
-
+const uid = sessionStorage.getItem("userInfo");
 const activeTasks = computed(() =>
   tasks.value.filter(
     task => !task.completed && task.title && task.title.trim()
@@ -22,6 +20,7 @@ const completedTasks = computed(() =>
     task => task.completed && task.title && task.title.trim()
   )
 );
+
 
 async function loadTasks() {
   try {
@@ -89,6 +88,24 @@ onMounted(() => {
 </script>
 
 <template>
+<!--  <div>
+    <h1>Tasks</h1>
+<input
+  v-model="newTask"
+  type="text"
+  placeholder="Enter task name"
+/>
+
+<button @click="createTask">
+  Add Task
+</button>
+    <ul>
+      <li v-for="task in tasks" :key="task.id">
+        {{ task.title }} -
+        {{ task.completed ? "Completed" : "Pending" }}
+
+        <button @click="markComplete(task.id)">
+          Complete -->
   <div class="task-page">
 
     <!-- HEADER -->
