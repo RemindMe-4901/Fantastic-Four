@@ -2,9 +2,11 @@
 import { ref, onMounted } from "vue";
 import { addTask, getTasks, updateTask, deleteTask } from "../api/tasks.js";
 import Spotify from "./Spotify.vue";
+import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const tasks = ref([]);
 const newTask = ref("");
+const uid = sessionStorage.getItem("userInfo");
 
 async function loadTasks() {
   try {
