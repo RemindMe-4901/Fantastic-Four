@@ -4,8 +4,15 @@
 import Spotify from "./component/Spotify.vue";
 import { BApp } from "bootstrap-vue-next";
 import {useRoute} from "vue-router"
+import { coins, loadCoins } from "./api/coins.js";
 
 const route = useRoute();
+const uid = sessionStorage.getItem("userInfo");
+
+onMounted(() => {
+  if (uid) loadCoins(uid);
+});
+
 </script>
 
 <template>
@@ -17,7 +24,9 @@ const route = useRoute();
     <router-link to="/Task">Tasks</router-link> |
     <router-link to="/Habit">Habit</router-link> |
     <router-link to="/TimerSession">Timer</router-link> |
-    <router-link to="/Spotify">Spotify</router-link>
+    <router-link to="/Spotify">Spotify</router-link> |
+    <router-link to="/Games">Games</router-link> |
+    <router-link to="/Coins">Coins</router-link> 
   </nav>
 
   <!--   --> 
@@ -42,6 +51,16 @@ nav a {
   font-weight: bold;
 }
 
+.coin-badge {
+  float: right;
+  background: #77ACA2;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+  
 .spotify-mini {
   position: fixed;
   bottom: 16px;
