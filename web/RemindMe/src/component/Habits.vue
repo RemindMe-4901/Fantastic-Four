@@ -6,9 +6,11 @@ import {
   updateHabit,
   deleteHabit
 } from "../api/habits.js";
+import { awardCoins, COIN_REWARDS } from "../api/coins.js";
 
 const habits = ref([]);
 const newHabit = ref("");
+const uid = sessionStorage.getItem("userInfo");
 
 async function loadHabits() {
   try {
