@@ -51,7 +51,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class = "TimerSession-page">
     <h1>Timer Sessions</h1>
 
     <input
@@ -80,3 +80,17 @@ onMounted(() => {
     </ul>
   </div>
 </template>
+
+<style scoped>
+
+.cAccount-page {
+    min-height: 100vh;
+    background-color: #fef7e5;
+    padding: 60px 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+</style>

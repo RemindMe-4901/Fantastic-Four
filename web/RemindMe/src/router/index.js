@@ -11,7 +11,7 @@ import GamesView from '../views/GamesView.vue';
 
 const routes = [
     { path: '/', name: 'Login', component: LoginView, meta: {requiresAuth: false, showNavBar: false} },
-    { path: '/Home', name: 'home', component: HomeView },
+    { path: '/Home', name: 'Home', component: HomeView },
     { path: '/TimerSession', name: 'timer', component: TimerSessionView },
     //{ path: '/', name: 'home', component: HomeView },
     { path: '/createAccount', name: 'createAccount', component: cAccountView, meta: {requiresAuth: false, showNavBar: false} },
@@ -33,6 +33,11 @@ router.beforeEach((to, from) => {
 
   if (to.meta.requiresAuth != false && !isAuthenticated) {
     return { name: 'Login', query: { redirect: to.fullPath } }
+  }
+
+  
+  if (to.meta.requiresAuth == false && isAuthenticated) {
+    return {name: 'Home', query: {redirect: to.fullPath} }
   }
 })
 
