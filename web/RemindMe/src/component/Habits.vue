@@ -243,7 +243,14 @@ onMounted(() => {
               ✓
             </button>
 
-    <input
+            <span
+              v-else
+              class="completed-check"
+            >
+              ✓
+            </span>
+
+    <!--<input
       v-model="newHabit"
       type="text"
       placeholder="Enter a habit"
@@ -251,13 +258,8 @@ onMounted(() => {
 
     <button @click="createHabit">
       Add Habit
-    </button>
-            <span
-              v-else
-              class="completed-check"
-            >
-              ✓
-            </span>
+    </button>-->
+            
           </div>
         </div>
 
@@ -285,8 +287,8 @@ onMounted(() => {
           </button>
         </form>
 
-        <button @click="markComplete(habit.id)">
-          Complete
+        <!--<button @click="markComplete(habit.id)">
+          Complete-->
         <button
           class="action-button remove-button"
           @click="removeSelectedHabit"
@@ -458,7 +460,7 @@ onMounted(() => {
 }
 
 .goal-complete-button {
-  background: #FEF7E5
+  background: #FEF7E5;
   border: 1px solid #468189;
   color: #031926;
   cursor: pointer;

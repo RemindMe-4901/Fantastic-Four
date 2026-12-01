@@ -88,7 +88,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+<!--  <div>
     <h1>Tasks</h1>
 <input
   v-model="newTask"
@@ -105,7 +105,7 @@ onMounted(() => {
         {{ task.completed ? "Completed" : "Pending" }}
 
         <button @click="markComplete(task.id)">
-          Complete
+          Complete -->
   <div class="task-page">
 
     <!-- HEADER -->
