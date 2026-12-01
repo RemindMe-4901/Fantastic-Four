@@ -6,8 +6,8 @@ import TaskView from '../views/TaskView.vue'
 import HabitView from '../views/HabitView.vue'
 import TimerSessionView from '../views/TimerSessionView.vue'
 import SpotifyView from '../views/SpotifyView.vue'
-import CoinsView from "../views/CoinsView.vue";
-import GamesView from "../views/GamesView.vue";
+import CoinsView from '../views/CoinsView.vue';
+import GamesView from '../views/GamesView.vue';
 
 const routes = [
     { path: '/', name: 'Login', component: LoginView, meta: {requiresAuth: false, showNavBar: false} },
@@ -18,7 +18,7 @@ const routes = [
     //{ path: '/Login', name: 'Login', component: LoginView },
     { path: '/Task', name: 'Task', component: TaskView },
     { path: '/Habit', name: 'Habit', component: HabitView },
-    { path: '/Spotify', name: 'spotify', component: SpotifyView }
+    { path: '/Spotify', name: 'spotify', component: SpotifyView },
     { path: "/Coins", name: "coins", component: CoinsView },
     { path: "/Games", name: "games", component: GamesView },
 ]
